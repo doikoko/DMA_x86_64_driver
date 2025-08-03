@@ -1,3 +1,6 @@
+[workspace]
+members = ["example/floppy"]
+
 [package]
 name = "dma_x86_64"
 version = "0.1.0"
