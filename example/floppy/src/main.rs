@@ -4,7 +4,8 @@
 
 use core::panic::PanicInfo;
 
-use dma_x86_64::{AutoChangeAddr, DMAMode, Dma, DmaMasterChannel, DmaSlaveChannel, IncOrDec, PossibleMasterChannels, Result, TransferType};
+use dma_x86_64::{AutoChangeAddr, DMAMode, Dma, DmaMasterChannel, IncOrDec,
+    PossibleMasterChannels, Result, TransferType};
 
 fn initialize_floppy_dma(floppy: &DmaMasterChannel) -> Result{
     if let PossibleMasterChannels::FloppyDisk = *floppy.channel{
