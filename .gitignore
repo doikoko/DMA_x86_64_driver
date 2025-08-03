@@ -1,1 +1,4 @@
 /target
+.gitignore
+.Cargo.toml.orig
+.cargo_vcs_info.json
