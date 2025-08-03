@@ -12,4 +12,4 @@ readme = "README.md"
 repository = "https://github.com/doikoko/DMA_x86_64_driver"
 keywords = ["dma", "x86", "no_std", "baremetal", "osdev"]
 categories = ["embedded", "no-std", "hardware-support"]
-exclude = ["/example/*", "Cargo.toml.orig", ".cargo_vcs_info.json"]
+exclude = ["example/*", "Cargo.toml.orig", ".cargo_vcs_info.json"]
