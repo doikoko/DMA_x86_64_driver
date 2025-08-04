@@ -197,16 +197,16 @@ impl<'a> Dma for DmaMasterChannel<'a> {
         outb(self.registers.flip_flop_reset_register_bw, 0xFF);
     }
     #[inline(always)]
-    fn set_start_addr(&self, high_bytes_addr: u8, mut low_bytes_addr: u16){
-        low_bytes_addr -= 1;
+    fn set_start_addr(&self, high_bytes_addr: u8, low_bytes_addr: u16){
         outb(self.registers.start_address_ww, (low_bytes_addr & 0x00FF) as u8);
         outb(self.registers.start_address_ww, ((low_bytes_addr & 0xFF00) >> 8) as u8);
         outb(self.registers.channel_page_register_brw, high_bytes_addr);
     }
     #[inline(always)]
-    fn set_repeats(&self, repeats: u16){
-        outb(self.registers.start_address_ww, (repeats & 0x00FF) as u8);
-        outb(self.registers.start_address_ww, ((repeats & 0xFF00) >> 8) as u8);        
+    fn set_repeats(&self, mut repeats: u16){
+        repeats -= 1;
+        outb(self.registers.count_register_ww, (repeats & 0x00FF) as u8);
+        outb(self.registers.count_register_ww, ((repeats & 0xFF00) >> 8) as u8);        
     }
     #[inline(always)]
     fn set_mod(&self, 
@@ -272,9 +272,10 @@ impl<'a> Dma for DmaSlaveChannel<'a> {
         outb(self.registers.channel_page_register_brw, high_bytes_addr);
     }
     #[inline(always)]
-    fn set_repeats(&self, repeats: u16){
-        outb(self.registers.start_address_ww, (repeats & 0x00FF) as u8);
-        outb(self.registers.start_address_ww, ((repeats & 0xFF00) >> 8) as u8);        
+    fn set_repeats(&self, mut repeats: u16){
+        repeats -= 1;
+        outb(self.registers.count_register_ww, (repeats & 0x00FF) as u8);
+        outb(self.registers.count_register_ww, ((repeats & 0xFF00) >> 8) as u8);        
     }
     #[inline(always)]
     fn set_mod(&self, 
