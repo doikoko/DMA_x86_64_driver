@@ -3,7 +3,7 @@ members = ["example/floppy"]
 
 [package]
 name = "dma_x86_64"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 authors = ["Daniil danilsasunov.2089@gmail.com"]
 description = "Low-level DMA driver for x86_64 systems in no_std environments."
