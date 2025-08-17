@@ -1,4 +1,9 @@
-## [0.1.1] - 2023-11-20
+# [0.1.2] 17.08.2025
 
-### Fixed
-- Correct bugs in set_repeats and set_start_addr functions
+# remove:
+``` rust
+#[inline(always)]
+```
+## NOTE
+you can send your offers, ideas, meaning, chatting with other devs and so on in our Discord server:
+https://discord.gg/cwXhbFXm

@@ -4,10 +4,10 @@
 
 use core::panic::PanicInfo;
 
-use dma_x86_64::{AutoChangeAddr, DMAMode, Dma, DmaMasterChannel, IncOrDec,
+use dma_x86_64::{AutoChangeAddr, DMAMode, DMA, DMAMasterChannel, IncOrDec,
     PossibleMasterChannels, Result, TransferType};
 
-fn initialize_floppy_dma(floppy: &DmaMasterChannel) -> Result{
+fn initialize_floppy_dma(floppy: &DMAMasterChannel) -> Result{
     if let PossibleMasterChannels::FloppyDisk = *floppy.channel{
         floppy.mask_channel();
         floppy.reset_flip_flop();
@@ -21,7 +21,7 @@ fn initialize_floppy_dma(floppy: &DmaMasterChannel) -> Result{
         Result::Err
     }
 }
-fn prepare_for_floppy_dma_write(floppy: &DmaMasterChannel) -> Result{
+fn prepare_for_floppy_dma_write(floppy: &DMAMasterChannel) -> Result{
     if let PossibleMasterChannels::FloppyDisk = *floppy.channel{
         floppy.mask_channel();
         floppy.set_mod(TransferType::PeriphalIsReadFromMemory,
@@ -37,7 +37,7 @@ fn prepare_for_floppy_dma_write(floppy: &DmaMasterChannel) -> Result{
 }
 // copy example from https://wiki.osdev.org/ISA_DMA
 fn main() {
-    let floppy_disk = DmaMasterChannel::new(
+    let floppy_disk = DMAMasterChannel::new(
         &PossibleMasterChannels::FloppyDisk
     );
     
